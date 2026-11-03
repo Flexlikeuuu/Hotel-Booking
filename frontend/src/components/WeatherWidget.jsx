@@ -14,7 +14,6 @@ const WeatherWidget = () => {
           setWeather(res.data.data);
         }
       } catch (err) {
-        console.warn('Weather fetch error:', err.message);
       } finally {
         setLoading(false);
       }
@@ -47,4 +46,3 @@ const WeatherWidget = () => {
 };
 
 export default WeatherWidget;
-

@@ -5,21 +5,14 @@ let io = null;
 const initSocket = (server) => {
   io = new Server(server, {
     cors: {
-      origin: '*', // Allow frontend client
+      origin: '*',
       methods: ['GET', 'POST', 'PUT', 'DELETE'],
     },
   });
 
   io.on('connection', (socket) => {
-    console.log(` WebSockets: Client connected [id=${socket.id}]`);
-
     socket.on('join_room', (roomName) => {
       socket.join(roomName);
-      console.log(`Socket ${socket.id} joined room ${roomName}`);
-    });
-
-    socket.on('disconnect', () => {
-      console.log(` WebSockets: Client disconnected [id=${socket.id}]`);
     });
   });
 
@@ -28,12 +21,11 @@ const initSocket = (server) => {
 
 const getIO = () => {
   if (!io) {
-    throw new Error('Socket.io has not been initialized yet!');
+    throw new Error('Socket.io has not been initialized');
   }
   return io;
 };
 
-// Real-time helper emitters
 const notifyAll = (event, data) => {
   if (io) {
     io.emit(event, data);
@@ -52,4 +44,3 @@ module.exports = {
   notifyAll,
   notifyUser,
 };
-

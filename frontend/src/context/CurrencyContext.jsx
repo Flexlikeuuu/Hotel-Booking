@@ -20,18 +20,10 @@ export const CurrencyProvider = ({ children }) => {
           setRates(res.data.data.rates);
         }
       } catch (err) {
-        console.warn('Using default exchange rates');
       }
     };
     fetchRates();
   }, []);
-
-  const symbols = {
-    USD: '$',
-    EUR: '€',
-    BYN: 'BYN ',
-    RUB: '₽',
-  };
 
   const formatPrice = (amountUSD) => {
     const num = parseFloat(amountUSD) || 0;
@@ -58,4 +50,3 @@ export const CurrencyProvider = ({ children }) => {
 };
 
 export const useCurrency = () => useContext(CurrencyContext);
-

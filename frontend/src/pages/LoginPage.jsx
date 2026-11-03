@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
-import { Hotel, Lock, Mail, ArrowRight, ShieldCheck, UserCheck } from 'lucide-react';
+import { Hotel, ShieldCheck, UserCheck } from 'lucide-react';
 
 const LoginPage = () => {
   const [email, setEmail] = useState('');
@@ -33,7 +33,6 @@ const LoginPage = () => {
     }
   };
 
-  // Demo auto-fill helpers for coursework presentation
   const fillAdmin = () => {
     setEmail('admin@hotel.by');
     setPassword('Admin123!');
@@ -138,7 +137,6 @@ const LoginPage = () => {
           </button>
         </form>
 
-        {/* Quick fill buttons for university examiners */}
         <div style={{
           marginTop: '24px',
           padding: '16px',
@@ -181,4 +179,3 @@ const LoginPage = () => {
 };
 
 export default LoginPage;
-

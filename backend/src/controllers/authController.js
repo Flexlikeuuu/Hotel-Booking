@@ -121,4 +121,3 @@ module.exports = {
   login,
   getProfile,
 };
-

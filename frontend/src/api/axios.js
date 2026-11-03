@@ -7,7 +7,6 @@ const api = axios.create({
   },
 });
 
-// Interceptor to add JWT token to every request if available
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('hotel_token');
@@ -19,12 +18,10 @@ api.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Interceptor to handle global errors (e.g. 401 unauthorized session expiration)
 api.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response && error.response.status === 401) {
-      // If token expired, clear stale credentials
       if (localStorage.getItem('hotel_token')) {
         localStorage.removeItem('hotel_token');
         localStorage.removeItem('hotel_user');
@@ -36,4 +33,3 @@ api.interceptors.response.use(
 );
 
 export default api;
-

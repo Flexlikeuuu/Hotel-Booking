@@ -3,15 +3,8 @@ import api from '../api/axios';
 import { useCurrency } from '../context/CurrencyContext';
 import { useSocket } from '../context/SocketContext';
 import { 
-  Calendar, 
-  CheckCircle2, 
   XCircle, 
   Trash2, 
-  Clock, 
-  User, 
-  Mail, 
-  Phone,
-  Filter,
   Check
 } from 'lucide-react';
 
@@ -38,7 +31,6 @@ const AdminBookingsPage = () => {
         setBookings(res.data.data);
       }
     } catch (err) {
-      console.error('Failed to load bookings:', err);
     } finally {
       setLoading(false);
     }
@@ -86,7 +78,6 @@ const AdminBookingsPage = () => {
   return (
     <div style={{ padding: '40px 0 80px', background: 'var(--bg-main)' }}>
       <div className="container">
-        {/* Header */}
         <div style={{ marginBottom: '30px' }}>
           <span style={{ color: '#d97706', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase' }}>
             Панель администратора
@@ -99,7 +90,6 @@ const AdminBookingsPage = () => {
           </p>
         </div>
 
-        {/* Filter bar */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -113,7 +103,6 @@ const AdminBookingsPage = () => {
           flexWrap: 'wrap',
           gap: '16px',
         }}>
-          {/* Status buttons */}
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {[
               { id: 'all', label: 'Все' },
@@ -141,7 +130,6 @@ const AdminBookingsPage = () => {
             ))}
           </div>
 
-          {/* Sort order */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>Сортировать:</span>
             <select
@@ -161,7 +149,6 @@ const AdminBookingsPage = () => {
           </div>
         </div>
 
-        {/* Bookings Table */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -288,4 +275,3 @@ const AdminBookingsPage = () => {
 };
 
 export default AdminBookingsPage;
-

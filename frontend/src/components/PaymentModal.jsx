@@ -217,4 +217,3 @@ const PaymentModal = ({ booking, isOpen, onClose, onPaymentSuccess }) => {
 };
 
 export default PaymentModal;
-

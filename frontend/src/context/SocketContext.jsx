@@ -12,7 +12,6 @@ export const SocketProvider = ({ children }) => {
     const id = Date.now() + Math.random();
     setToasts((prev) => [...prev, { id, message, type, title }]);
 
-    // Auto dismiss after 5 seconds
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 5500);
@@ -25,26 +24,22 @@ export const SocketProvider = ({ children }) => {
   useEffect(() => {
     const socket = getSocket();
 
-    // Event: new booking created (alert admins or show toast)
     const handleBookingCreated = (data) => {
       if (user?.role === 'admin') {
         addToast(data.message, 'info', '🔔 Новое бронирование');
       }
     };
 
-    // Event: booking status updated
     const handleStatusUpdated = (data) => {
       if (user && (user.id === data.userId || user.role === 'admin')) {
         addToast(data.message, 'success', 'Статус бронирования обновлен');
       }
     };
 
-    // Event: room created or updated
     const handleRoomUpdated = (data) => {
       addToast(data.message, 'info', 'Обновление номеров');
     };
 
-    // Event: review added
     const handleReviewAdded = (data) => {
       addToast(data.message, 'info', 'Новый отзыв');
     };
@@ -72,4 +67,3 @@ export const SocketProvider = ({ children }) => {
 };
 
 export const useSocket = () => useContext(SocketContext);
-

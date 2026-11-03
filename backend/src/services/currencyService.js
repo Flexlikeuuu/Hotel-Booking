@@ -2,11 +2,8 @@ const axios = require('axios');
 
 let cachedRates = null;
 let lastRatesFetch = 0;
-const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
+const CACHE_TTL = 30 * 60 * 1000;
 
-/**
- * Default fallback exchange rates relative to USD
- */
 const DEFAULT_RATES = {
   base: 'USD',
   date: new Date().toISOString().split('T')[0],
@@ -25,7 +22,6 @@ const getExchangeRates = async () => {
   }
 
   try {
-    // Open access free exchange rate API (no key required)
     const response = await axios.get('https://open.er-api.com/v6/latest/USD', {
       timeout: 5000,
     });
@@ -46,10 +42,8 @@ const getExchangeRates = async () => {
     }
     return DEFAULT_RATES;
   } catch (err) {
-    console.warn('⚠️ Currency API unavailable, using fallback rates:', err.message);
     return DEFAULT_RATES;
   }
 };
 
 module.exports = { getExchangeRates };
-

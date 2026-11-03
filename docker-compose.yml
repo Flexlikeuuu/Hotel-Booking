@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # 1. Relational Database: PostgreSQL 16
   postgres:
     image: postgres:16-alpine
     container_name: hotel_postgres
@@ -23,7 +22,6 @@ services:
     networks:
       - hotel_network
 
-  # 2. Server side: Node.js + Express.js REST API & WebSockets
   backend:
     build:
       context: ./backend
@@ -47,7 +45,6 @@ services:
     networks:
       - hotel_network
 
-  # 3. Client side: React.js (Vite) served via Nginx with reverse proxy
   frontend:
     build:
       context: ./frontend
@@ -69,4 +66,3 @@ volumes:
 networks:
   hotel_network:
     driver: bridge
-

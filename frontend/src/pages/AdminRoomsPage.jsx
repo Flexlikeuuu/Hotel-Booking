@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import api from '../api/axios';
 import { useCurrency } from '../context/CurrencyContext';
 import { useSocket } from '../context/SocketContext';
-import { Plus, Edit2, Trash2, Search, X, Check, Eye } from 'lucide-react';
+import { Plus, Edit2, Trash2, Search, X } from 'lucide-react';
 
 const AdminRoomsPage = () => {
   const [rooms, setRooms] = useState([]);
@@ -11,7 +11,6 @@ const AdminRoomsPage = () => {
   const { formatPrice } = useCurrency();
   const { addToast } = useSocket();
 
-  // Create / Edit modal state
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingRoom, setEditingRoom] = useState(null);
   const [formData, setFormData] = useState({
@@ -35,7 +34,6 @@ const AdminRoomsPage = () => {
         setRooms(res.data.data.rooms);
       }
     } catch (err) {
-      console.error('Failed to load rooms:', err);
     } finally {
       setLoading(false);
     }
@@ -121,7 +119,6 @@ const AdminRoomsPage = () => {
   return (
     <div style={{ padding: '40px 0 80px', background: 'var(--bg-main)' }}>
       <div className="container">
-        {/* Header and Add button */}
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -144,7 +141,6 @@ const AdminRoomsPage = () => {
           </button>
         </div>
 
-        {/* Search bar */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -166,7 +162,6 @@ const AdminRoomsPage = () => {
           />
         </div>
 
-        {/* Rooms Table */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -254,7 +249,6 @@ const AdminRoomsPage = () => {
         </div>
       </div>
 
-      {/* Modal Create / Edit */}
       {isModalOpen && (
         <div className="modal-overlay" onClick={() => setIsModalOpen(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -418,4 +412,3 @@ const AdminRoomsPage = () => {
 };
 
 export default AdminRoomsPage;
-

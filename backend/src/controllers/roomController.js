@@ -77,7 +77,6 @@ const createRoom = async (req, res, next) => {
       amenities: Array.isArray(amenities) ? amenities : [],
     });
 
-    // Notify all connected clients about the new room via WebSockets
     notifyAll('room_created', {
       message: `Добавлен новый номер: ${newRoom.title}`,
       room: newRoom,
@@ -106,7 +105,6 @@ const updateRoom = async (req, res, next) => {
 
     const updated = await roomModel.update(roomId, req.body);
 
-    // Notify clients about update
     notifyAll('room_updated', {
       message: `Информация о номере "${updated.title}" обновлена`,
       room: updated,
@@ -134,7 +132,6 @@ const deleteRoom = async (req, res, next) => {
       });
     }
 
-    // Notify clients about deletion
     notifyAll('room_deleted', {
       message: `Номер #${roomId} был удален`,
       roomId,
@@ -156,4 +153,3 @@ module.exports = {
   updateRoom,
   deleteRoom,
 };
-

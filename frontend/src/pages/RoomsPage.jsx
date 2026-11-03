@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import api from '../api/axios';
 import RoomCard from '../components/RoomCard';
 import BookingModal from '../components/BookingModal';
-import { Search, Filter, RotateCcw, ArrowUpDown, SlidersHorizontal } from 'lucide-react';
+import { Search, RotateCcw, ArrowUpDown, SlidersHorizontal } from 'lucide-react';
 
 const RoomsPage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -12,7 +12,6 @@ const RoomsPage = () => {
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
 
-  // Filters state initialized from URL query params
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [roomType, setRoomType] = useState(searchParams.get('type') || '');
   const [capacity, setCapacity] = useState(searchParams.get('capacity') || '');
@@ -22,7 +21,6 @@ const RoomsPage = () => {
   const [sortOrder, setSortOrder] = useState('ASC');
   const [page, setPage] = useState(1);
 
-  // Booking Modal
   const [selectedRoom, setSelectedRoom] = useState(null);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
@@ -48,7 +46,6 @@ const RoomsPage = () => {
         setTotalPages(res.data.data.totalPages);
       }
     } catch (err) {
-      console.error('Failed to fetch rooms:', err);
     } finally {
       setLoading(false);
     }
@@ -84,7 +81,6 @@ const RoomsPage = () => {
   return (
     <div style={{ padding: '40px 0 80px', background: 'var(--bg-main)' }}>
       <div className="container">
-        {/* Header */}
         <div style={{ marginBottom: '32px' }}>
           <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: '2.4rem', marginBottom: '8px' }}>
             Каталог гостиничных номеров
@@ -94,7 +90,6 @@ const RoomsPage = () => {
           </p>
         </div>
 
-        {/* Filters and Search Bar Container */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -110,7 +105,6 @@ const RoomsPage = () => {
               gap: '16px',
               marginBottom: '18px',
             }}>
-              {/* Search text */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
                   Поиск
@@ -125,7 +119,6 @@ const RoomsPage = () => {
                 </div>
               </div>
 
-              {/* Room Type */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
                   Категория
@@ -140,7 +133,6 @@ const RoomsPage = () => {
                 </select>
               </div>
 
-              {/* Capacity */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
                   Вместимость
@@ -154,7 +146,6 @@ const RoomsPage = () => {
                 </select>
               </div>
 
-              {/* Min Price */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
                   Цена от ($)
@@ -167,7 +158,6 @@ const RoomsPage = () => {
                 />
               </div>
 
-              {/* Max Price */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
                   Цена до ($)
@@ -181,7 +171,6 @@ const RoomsPage = () => {
               </div>
             </div>
 
-            {/* Sorting & Action buttons */}
             <div style={{
               display: 'flex',
               justifyContent: 'space-between',
@@ -191,7 +180,6 @@ const RoomsPage = () => {
               paddingTop: '16px',
               borderTop: '1px solid var(--border-color)',
             }}>
-              {/* Sort controls */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <ArrowUpDown size={15} /> Сортировка:
@@ -212,7 +200,6 @@ const RoomsPage = () => {
                 </select>
               </div>
 
-              {/* Buttons */}
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button type="button" onClick={handleResetFilters} className="btn btn-outline btn-sm">
                   <RotateCcw size={15} /> Сброс
@@ -225,7 +212,6 @@ const RoomsPage = () => {
           </form>
         </div>
 
-        {/* Room Cards Grid */}
         {loading ? (
           <div style={{ textAlign: 'center', padding: '60px 0' }}>
             <div style={{ fontSize: '1.2rem', color: '#1e3a8a', fontWeight: 600 }}>Загрузка номеров...</div>
@@ -259,7 +245,6 @@ const RoomsPage = () => {
               ))}
             </div>
 
-            {/* Pagination */}
             {totalPages > 1 && (
               <div style={{
                 display: 'flex',
@@ -290,7 +275,6 @@ const RoomsPage = () => {
         )}
       </div>
 
-      {/* Booking Modal */}
       <BookingModal
         room={selectedRoom}
         isOpen={bookingModalOpen}
@@ -302,4 +286,3 @@ const RoomsPage = () => {
 };
 
 export default RoomsPage;
-

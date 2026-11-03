@@ -19,7 +19,6 @@ export const AuthProvider = ({ children }) => {
           setUser(res.data.user);
           localStorage.setItem('hotel_user', JSON.stringify(res.data.user));
         } catch (err) {
-          console.warn('Session verification failed, logging out.');
           logout();
         }
       }
@@ -84,4 +83,3 @@ export const AuthProvider = ({ children }) => {
 };
 
 export const useAuth = () => useContext(AuthContext);
-

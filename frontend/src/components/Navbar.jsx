@@ -47,7 +47,6 @@ const Navbar = () => {
         justifyContent: 'space-between',
         height: '74px',
       }}>
-        {/* Logo */}
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
           <div style={{
             background: 'linear-gradient(135deg, #d97706, #f59e0b)',
@@ -81,7 +80,6 @@ const Navbar = () => {
           </div>
         </Link>
 
-        {/* Desktop Navigation */}
         <nav style={{ display: 'flex', alignItems: 'center', gap: '24px' }} className="desktop-nav">
           <Link
             to="/rooms"
@@ -110,7 +108,6 @@ const Navbar = () => {
             </Link>
           )}
 
-          {/* Admin Menu */}
           {isAdmin && (
             <div style={{ position: 'relative' }}>
               <button
@@ -203,11 +200,9 @@ const Navbar = () => {
           )}
         </nav>
 
-        {/* Right side widgets: Weather + Currency + Auth */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
           <WeatherWidget />
 
-          {/* Currency Switcher */}
           <select
             value={currency}
             onChange={(e) => setCurrency(e.target.value)}
@@ -229,7 +224,6 @@ const Navbar = () => {
             <option value="RUB" style={{ color: '#000' }}>RUB (₽)</option>
           </select>
 
-          {/* User actions */}
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="user-section">
               <div style={{
@@ -282,7 +276,6 @@ const Navbar = () => {
             </div>
           )}
 
-          {/* Mobile hamburger button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="mobile-menu-toggle"
@@ -298,7 +291,6 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div style={{
           backgroundColor: '#172554',
@@ -392,4 +384,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-

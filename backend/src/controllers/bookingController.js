@@ -1,6 +1,6 @@
 const bookingModel = require('../models/bookingModel');
 const roomModel = require('../models/roomModel');
-const { notifyAll, notifyUser } = require('../config/socket');
+const { notifyAll } = require('../config/socket');
 
 const createBooking = async (req, res, next) => {
   try {
@@ -29,7 +29,6 @@ const createBooking = async (req, res, next) => {
       });
     }
 
-    // Availability check
     const isAvailable = await bookingModel.checkRoomAvailability(room_id, check_in, check_out);
     if (!isAvailable) {
       return res.status(409).json({
@@ -38,7 +37,6 @@ const createBooking = async (req, res, next) => {
       });
     }
 
-    // Calculate total price
     const checkInDate = new Date(check_in);
     const checkOutDate = new Date(check_out);
     const diffTime = Math.abs(checkOutDate - checkInDate);
@@ -64,7 +62,6 @@ const createBooking = async (req, res, next) => {
       payment_status: payment_status === 'paid' ? 'paid' : 'unpaid',
     });
 
-    // Notify administrators via WebSockets about new booking
     notifyAll('booking_created', {
       message: `Новое бронирование #${newBooking.id} от ${req.user.username} на номер "${room.title}"!`,
       booking: {
@@ -137,7 +134,6 @@ const updateBookingStatus = async (req, res, next) => {
       });
     }
 
-    // If regular user, they can only cancel their own pending/confirmed booking
     if (req.user.role !== 'admin') {
       if (booking.user_id !== req.user.id) {
         return res.status(403).json({
@@ -155,7 +151,6 @@ const updateBookingStatus = async (req, res, next) => {
 
     const updated = await bookingModel.updateStatus(bookingId, status);
 
-    // Real-time notification to the user and admins
     const statusTitles = {
       confirmed: 'подтверждено ✅',
       cancelled: 'отменено ❌',
@@ -213,4 +208,3 @@ module.exports = {
   updateBookingStatus,
   deleteBooking,
 };
-

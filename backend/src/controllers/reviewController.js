@@ -37,7 +37,6 @@ const createReview = async (req, res, next) => {
       comment,
     });
 
-    // Recalculate room's average rating
     const updatedRating = await roomModel.recalculateRating(roomId);
 
     notifyAll('review_added', {
@@ -72,7 +71,6 @@ const deleteReview = async (req, res, next) => {
       });
     }
 
-    // Only owner of review or admin can delete
     if (req.user.role !== 'admin' && review.user_id !== req.user.id) {
       return res.status(403).json({
         success: false,
@@ -97,4 +95,3 @@ module.exports = {
   createReview,
   deleteReview,
 };
-

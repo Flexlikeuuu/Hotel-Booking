@@ -4,7 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCurrency } from '../context/CurrencyContext';
 import { useSocket } from '../context/SocketContext';
 import api from '../api/axios';
-import { X, Calendar, Users, Info, CheckCircle } from 'lucide-react';
+import { X } from 'lucide-react';
 
 const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
   const { user } = useAuth();
@@ -12,7 +12,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
   const { addToast } = useSocket();
   const navigate = useNavigate();
 
-  // Helper for tomorrow and day after tomorrow default dates
   const todayStr = new Date().toISOString().split('T')[0];
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
@@ -30,7 +29,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
 
   if (!isOpen || !room) return null;
 
-  // Calculate nights
   const checkInDate = new Date(checkIn);
   const checkOutDate = new Date(checkOut);
   const diffTime = checkOutDate - checkInDate;
@@ -102,7 +100,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
         )}
 
         <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          {/* Dates row */}
           <div className="grid-2">
             <div>
               <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
@@ -130,7 +127,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
             </div>
           </div>
 
-          {/* Guests count */}
           <div>
             <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
               Количество гостей (максимум {room.capacity})
@@ -147,7 +143,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
             </select>
           </div>
 
-          {/* Wishes */}
           <div>
             <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, marginBottom: '6px' }}>
               Особые пожелания (необязательно)
@@ -160,7 +155,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
             />
           </div>
 
-          {/* Summary receipt box */}
           <div style={{
             background: '#f8fafc',
             border: '1px solid #e2e8f0',
@@ -190,7 +184,6 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
             </div>
           </div>
 
-          {/* Buttons */}
           <div style={{ display: 'flex', gap: '12px', marginTop: '10px' }}>
             <button
               type="button"
@@ -217,4 +210,3 @@ const BookingModal = ({ room, isOpen, onClose, onSuccess }) => {
 };
 
 export default BookingModal;
-

@@ -6,7 +6,6 @@ import {
   Calendar, 
   Users, 
   Hotel, 
-  TrendingUp, 
   CheckCircle2, 
   Clock, 
   XCircle 
@@ -26,7 +25,6 @@ const AdminDashboardPage = () => {
           setStats(res.data.data);
         }
       } catch (err) {
-        console.error('Failed to load dashboard stats:', err);
       } finally {
         setLoading(false);
       }
@@ -47,7 +45,6 @@ const AdminDashboardPage = () => {
   return (
     <div style={{ padding: '40px 0 80px', background: 'var(--bg-main)' }}>
       <div className="container">
-        {/* Header */}
         <div style={{ marginBottom: '32px' }}>
           <span style={{ color: '#d97706', fontWeight: 700, fontSize: '0.85rem', textTransform: 'uppercase' }}>
             Аналитика и отчетность
@@ -60,9 +57,7 @@ const AdminDashboardPage = () => {
           </p>
         </div>
 
-        {/* 4 Metric KPI Cards */}
         <div className="grid-4" style={{ marginBottom: '32px' }}>
-          {/* Card 1: Revenue */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -93,7 +88,6 @@ const AdminDashboardPage = () => {
             </div>
           </div>
 
-          {/* Card 2: Total Bookings */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -124,7 +118,6 @@ const AdminDashboardPage = () => {
             </div>
           </div>
 
-          {/* Card 3: Total Clients */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -155,7 +148,6 @@ const AdminDashboardPage = () => {
             </div>
           </div>
 
-          {/* Card 4: Total Rooms */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -187,9 +179,7 @@ const AdminDashboardPage = () => {
           </div>
         </div>
 
-        {/* Breakdown and Popular Rooms Grid */}
         <div className="grid-2" style={{ marginBottom: '32px' }}>
-          {/* Status Breakdown Box */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -242,7 +232,6 @@ const AdminDashboardPage = () => {
             </div>
           </div>
 
-          {/* Top Popular Rooms */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -282,7 +271,6 @@ const AdminDashboardPage = () => {
           </div>
         </div>
 
-        {/* Recent Bookings List */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -329,4 +317,3 @@ const AdminDashboardPage = () => {
 };
 
 export default AdminDashboardPage;
-

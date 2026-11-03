@@ -6,8 +6,6 @@ const notFound = (req, res, next) => {
 
 const errorHandler = (err, req, res, next) => {
   const statusCode = res.statusCode === 200 ? 500 : res.statusCode;
-  console.error(`🚨 [Error ${statusCode}]: ${err.message}`, err.stack);
-
   res.status(statusCode).json({
     success: false,
     message: err.message || 'Внутренняя ошибка сервера',
@@ -19,4 +17,3 @@ module.exports = {
   notFound,
   errorHandler,
 };
-

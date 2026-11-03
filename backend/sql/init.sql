@@ -1,6 +1,3 @@
--- Database Initialization Script for Hotel Booking Application
--- PostgreSQL 14+
-
 CREATE TABLE IF NOT EXISTS users (
     id SERIAL PRIMARY KEY,
     username VARCHAR(100) NOT NULL,
@@ -50,7 +47,6 @@ CREATE TABLE IF NOT EXISTS reviews (
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
 
--- Indexes for fast searching and filtering
 CREATE INDEX IF NOT EXISTS idx_rooms_price ON rooms(price_per_night);
 CREATE INDEX IF NOT EXISTS idx_rooms_capacity ON rooms(capacity);
 CREATE INDEX IF NOT EXISTS idx_rooms_type ON rooms(room_type);
@@ -58,4 +54,3 @@ CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_room ON bookings(room_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_dates ON bookings(check_in, check_out);
 CREATE INDEX IF NOT EXISTS idx_reviews_room ON reviews(room_id);
-

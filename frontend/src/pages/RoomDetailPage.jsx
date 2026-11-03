@@ -27,7 +27,6 @@ const RoomDetailPage = () => {
   const [loading, setLoading] = useState(true);
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
 
-  // Review form
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
@@ -40,7 +39,6 @@ const RoomDetailPage = () => {
         setRoom(res.data.data);
       }
     } catch (err) {
-      console.error('Error fetching room details:', err);
     } finally {
       setLoading(false);
     }
@@ -67,7 +65,7 @@ const RoomDetailPage = () => {
       addToast('Отзыв успешно опубликован!', 'success');
       setComment('');
       setRating(5);
-      fetchRoom(); // Refresh reviews and average rating
+      fetchRoom();
     } catch (err) {
       addToast(err.response?.data?.message || 'Не удалось отправить отзыв', 'error');
     } finally {
@@ -108,7 +106,6 @@ const RoomDetailPage = () => {
   return (
     <div style={{ padding: '30px 0 80px', background: 'var(--bg-main)' }}>
       <div className="container">
-        {/* Back button */}
         <Link
           to="/rooms"
           style={{
@@ -124,7 +121,6 @@ const RoomDetailPage = () => {
           <ArrowLeft size={16} /> Назад к списку номеров
         </Link>
 
-        {/* Room Header */}
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -149,14 +145,12 @@ const RoomDetailPage = () => {
           </div>
         </div>
 
-        {/* Hero image and quick booking card */}
         <div style={{
           display: 'grid',
           gridTemplateColumns: '2fr 1fr',
           gap: '30px',
           marginBottom: '40px',
         }} className="room-detail-grid">
-          {/* Main Photo */}
           <div style={{
             borderRadius: 'var(--border-radius)',
             overflow: 'hidden',
@@ -190,7 +184,6 @@ const RoomDetailPage = () => {
             </div>
           </div>
 
-          {/* Booking Action Card */}
           <div style={{
             background: 'white',
             borderRadius: 'var(--border-radius)',
@@ -241,7 +234,6 @@ const RoomDetailPage = () => {
           </div>
         </div>
 
-        {/* Room Description and Amenities */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -280,7 +272,6 @@ const RoomDetailPage = () => {
           </div>
         </div>
 
-        {/* Reviews Section */}
         <div style={{
           background: 'white',
           borderRadius: 'var(--border-radius)',
@@ -293,7 +284,6 @@ const RoomDetailPage = () => {
             <h2 style={{ fontSize: '1.5rem' }}>Отзывы гостей ({room.reviews?.length || 0})</h2>
           </div>
 
-          {/* Add Review Form */}
           {user ? (
             <form onSubmit={handleReviewSubmit} style={{
               background: '#f8fafc',
@@ -356,7 +346,6 @@ const RoomDetailPage = () => {
             </div>
           )}
 
-          {/* Reviews list */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {room.reviews && room.reviews.length > 0 ? (
               room.reviews.map((rev) => (
@@ -415,7 +404,6 @@ const RoomDetailPage = () => {
         </div>
       </div>
 
-      {/* Booking Modal */}
       <BookingModal
         room={room}
         isOpen={bookingModalOpen}
@@ -435,4 +423,3 @@ const RoomDetailPage = () => {
 };
 
 export default RoomDetailPage;
-

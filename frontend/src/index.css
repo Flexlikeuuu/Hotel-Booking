@@ -79,7 +79,6 @@ input:focus, select:focus, textarea:focus {
   flex: 1;
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: 1240px;
@@ -87,7 +86,6 @@ input:focus, select:focus, textarea:focus {
   padding: 0 20px;
 }
 
-/* Typography */
 h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
   font-weight: 700;
@@ -98,7 +96,6 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -156,7 +153,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 1.05rem;
 }
 
-/* Badges */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -205,7 +201,6 @@ h1, h2, h3, h4, h5, h6 {
 .badge-family { background-color: #dcfce7; color: #166534; }
 .badge-presidential { background-color: #fae8ff; color: #86198f; }
 
-/* Modal styling */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -266,7 +261,6 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-primary);
 }
 
-/* Toast Notifications */
 .toast-container {
   position: fixed;
   top: 85px;
@@ -306,7 +300,6 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Responsive Grid Helpers */
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -336,4 +329,3 @@ h1, h2, h3, h4, h5, h6 {
     grid-template-columns: 1fr;
   }
 }
-

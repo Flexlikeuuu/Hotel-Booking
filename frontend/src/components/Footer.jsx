@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Hotel, Phone, Mail, MapPin, ShieldCheck, Award, Heart } from 'lucide-react';
+import { Hotel, Phone, Mail, MapPin } from 'lucide-react';
 
 const Footer = () => {
   return (
@@ -19,7 +19,6 @@ const Footer = () => {
           gap: '40px',
           marginBottom: '50px',
         }}>
-          {/* Col 1: Brand & Description */}
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
               <div style={{
@@ -48,7 +47,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Col 2: Quick Links */}
           <div>
             <h4 style={{ color: 'white', marginBottom: '18px', fontSize: '1rem', fontWeight: 600 }}>
               Навигация
@@ -61,7 +59,6 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Col 3: Contacts */}
           <div>
             <h4 style={{ color: 'white', marginBottom: '18px', fontSize: '1rem', fontWeight: 600 }}>
               Контакты отеля
@@ -82,7 +79,6 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Col 4: Coursework Info */}
           <div>
             <h4 style={{ color: 'white', marginBottom: '18px', fontSize: '1rem', fontWeight: 600 }}>
               О курсовом проекте
@@ -116,4 +112,3 @@ const Footer = () => {
 };
 
 export default Footer;
-

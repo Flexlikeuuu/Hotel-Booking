@@ -48,7 +48,6 @@ const roomModel = {
 
     const whereClause = whereConditions.length > 0 ? `WHERE ${whereConditions.join(' AND ')}` : '';
 
-    // Allowed sort columns
     const allowedSortColumns = {
       id: 'id',
       price: 'price_per_night',
@@ -62,12 +61,10 @@ const roomModel = {
     const sortColumn = allowedSortColumns[sortBy] || 'id';
     const order = (sortOrder || 'ASC').toUpperCase() === 'DESC' ? 'DESC' : 'ASC';
 
-    // Count query
     const countQuery = `SELECT COUNT(*) FROM rooms ${whereClause}`;
     const countRes = await db.query(countQuery, values);
     const total = parseInt(countRes.rows[0].count, 10);
 
-    // Pagination
     const offset = (Math.max(1, parseInt(page, 10)) - 1) * parseInt(limit, 10);
     values.push(parseInt(limit, 10));
     const limitIndex = index++;
@@ -167,4 +164,3 @@ const roomModel = {
 };
 
 module.exports = roomModel;
-

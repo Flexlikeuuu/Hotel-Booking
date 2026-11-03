@@ -1,13 +1,9 @@
 const axios = require('axios');
 
-// In-memory cache to prevent excessive requests
 let cachedWeather = null;
 let lastFetchTime = 0;
-const CACHE_TTL = 10 * 60 * 1000; // 10 minutes
+const CACHE_TTL = 10 * 60 * 1000;
 
-/**
- * WMO Weather interpretation codes
- */
 const getWeatherDescription = (code) => {
   const codes = {
     0: 'Ясно, безоблачно ☀️',
@@ -28,9 +24,6 @@ const getWeatherDescription = (code) => {
   return codes[code] || 'Благоприятная погода 🌤️';
 };
 
-/**
- * Fetches current weather for the hotel location (Default: Minsk)
- */
 const getHotelWeather = async (lat = 53.9006, lon = 27.5590) => {
   const now = Date.now();
   if (cachedWeather && now - lastFetchTime < CACHE_TTL) {
@@ -62,7 +55,6 @@ const getHotelWeather = async (lat = 53.9006, lon = 27.5590) => {
     lastFetchTime = now;
     return cachedWeather;
   } catch (error) {
-    console.warn('⚠️ Weather API unavailable, returning default/fallback weather:', error.message);
     return {
       city: 'Минск (Отель "Grand Palace")',
       temperature: 21,
@@ -77,4 +69,3 @@ const getHotelWeather = async (lat = 53.9006, lon = 27.5590) => {
 };
 
 module.exports = { getHotelWeather };
-

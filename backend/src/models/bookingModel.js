@@ -1,9 +1,6 @@
 const db = require('../config/db');
 
 const bookingModel = {
-  /**
-   * Check if room is available for the given date range
-   */
   async checkRoomAvailability(roomId, checkIn, checkOut, excludeBookingId = null) {
     let query = `
       SELECT id FROM bookings
@@ -144,4 +141,3 @@ const bookingModel = {
 };
 
 module.exports = bookingModel;
-

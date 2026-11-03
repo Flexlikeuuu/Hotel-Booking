@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCurrency } from '../context/CurrencyContext';
-import { Users, Star, ArrowRight } from 'lucide-react';
+import { Users, Star } from 'lucide-react';
 
 const RoomCard = ({ room, onBookNow }) => {
   const { formatPrice } = useCurrency();
@@ -40,7 +40,6 @@ const RoomCard = ({ room, onBookNow }) => {
     }}
     className="room-card"
     >
-      {/* Image container */}
       <div style={{ position: 'relative', width: '100%', height: '220px', overflow: 'hidden' }}>
         <img
           src={room.image_url}
@@ -80,7 +79,6 @@ const RoomCard = ({ room, onBookNow }) => {
         </div>
       </div>
 
-      {/* Content */}
       <div style={{ padding: '20px', display: 'flex', flexDirection: 'column', flex: 1 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#64748b', fontSize: '0.85rem', marginBottom: '8px' }}>
           <Users size={15} />
@@ -107,7 +105,6 @@ const RoomCard = ({ room, onBookNow }) => {
           {room.description}
         </p>
 
-        {/* Amenities preview */}
         {room.amenities && room.amenities.length > 0 && (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginBottom: '18px' }}>
             {room.amenities.slice(0, 3).map((item, idx) => (
@@ -132,7 +129,6 @@ const RoomCard = ({ room, onBookNow }) => {
           </div>
         )}
 
-        {/* Footer with Price and Buttons */}
         <div style={{
           marginTop: 'auto',
           paddingTop: '16px',
@@ -177,4 +173,3 @@ const RoomCard = ({ room, onBookNow }) => {
 };
 
 export default RoomCard;
-

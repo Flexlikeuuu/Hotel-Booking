@@ -29,9 +29,6 @@ const getCurrencies = async (req, res, next) => {
   }
 };
 
-/**
- * Mock external payment gateway processing (e.g. Stripe/CloudPayments/Assist)
- */
 const simulatePayment = async (req, res, next) => {
   try {
     const { booking_id, card_number, card_holder, exp_date, cvv, amount } = req.body;
@@ -43,7 +40,6 @@ const simulatePayment = async (req, res, next) => {
       });
     }
 
-    // Clean card number
     const cleanCard = card_number.replace(/\s+/g, '');
     if (cleanCard.length < 13 || cleanCard.length > 19) {
       return res.status(400).json({
@@ -60,10 +56,8 @@ const simulatePayment = async (req, res, next) => {
       });
     }
 
-    // Simulate 400ms gateway delay
     await new Promise((resolve) => setTimeout(resolve, 400));
 
-    // Update payment status to paid in database
     await bookingModel.updatePaymentStatus(booking_id, 'paid');
 
     const transactionId = `TXN-${Date.now()}-${Math.floor(Math.random() * 9000 + 1000)}`;
@@ -91,4 +85,3 @@ module.exports = {
   getCurrencies,
   simulatePayment,
 };
-

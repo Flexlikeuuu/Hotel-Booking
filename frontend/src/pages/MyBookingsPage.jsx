@@ -4,7 +4,7 @@ import api from '../api/axios';
 import { useCurrency } from '../context/CurrencyContext';
 import { useSocket } from '../context/SocketContext';
 import PaymentModal from '../components/PaymentModal';
-import { Calendar, CreditCard, Ban, Hotel, AlertCircle, Clock } from 'lucide-react';
+import { Calendar, CreditCard, Ban } from 'lucide-react';
 
 const MyBookingsPage = () => {
   const [bookings, setBookings] = useState([]);
@@ -12,7 +12,6 @@ const MyBookingsPage = () => {
   const { formatPrice } = useCurrency();
   const { addToast } = useSocket();
 
-  // Payment modal state
   const [selectedBookingForPayment, setSelectedBookingForPayment] = useState(null);
   const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
@@ -24,7 +23,6 @@ const MyBookingsPage = () => {
         setBookings(res.data.data);
       }
     } catch (err) {
-      console.error('Failed to fetch user bookings:', err);
     } finally {
       setLoading(false);
     }
@@ -119,7 +117,6 @@ const MyBookingsPage = () => {
                   gap: '20px',
                 }}
               >
-                {/* Left side: Room info and dates */}
                 <div style={{ display: 'flex', gap: '20px', alignItems: 'center', minWidth: '280px' }}>
                   <img
                     src={b.room_image}
@@ -165,7 +162,6 @@ const MyBookingsPage = () => {
                   </div>
                 </div>
 
-                {/* Right side: Price and Action buttons */}
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
                   <div style={{ textAlign: 'right', minWidth: '120px' }}>
                     <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>Общая сумма:</div>
@@ -202,7 +198,6 @@ const MyBookingsPage = () => {
         )}
       </div>
 
-      {/* Payment Modal */}
       <PaymentModal
         booking={selectedBookingForPayment}
         isOpen={paymentModalOpen}
@@ -214,4 +209,3 @@ const MyBookingsPage = () => {
 };
 
 export default MyBookingsPage;
-

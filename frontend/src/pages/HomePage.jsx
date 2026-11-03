@@ -6,9 +6,7 @@ import BookingModal from '../components/BookingModal';
 import { 
   Sparkles, 
   Search, 
-  Calendar, 
   Coffee, 
-  Wifi, 
   ShieldCheck, 
   Award, 
   Waves,
@@ -31,7 +29,6 @@ const HomePage = () => {
           setFeaturedRooms(res.data.data.rooms);
         }
       } catch (err) {
-        console.error('Failed to load featured rooms:', err);
       }
     };
     fetchRooms();
@@ -52,7 +49,6 @@ const HomePage = () => {
 
   return (
     <div>
-      {/* Hero Section */}
       <section style={{
         position: 'relative',
         background: 'linear-gradient(rgba(15, 23, 42, 0.72), rgba(30, 58, 138, 0.78)), url(https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1920&q=80)',
@@ -100,7 +96,6 @@ const HomePage = () => {
             Выберите подходящий номер, узнайте актуальные тарифы в любой валюте и забронируйте комфортабельный отдых за 1 минуту.
           </p>
 
-          {/* Search Box */}
           <form
             onSubmit={handleSearch}
             style={{
@@ -147,7 +142,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Benefits Section */}
       <section style={{ padding: '70px 0', background: 'white' }}>
         <div className="container">
           <div style={{ textAlign: 'center', marginBottom: '50px' }}>
@@ -267,7 +261,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Featured Rooms */}
       <section style={{ padding: '80px 0', background: 'var(--bg-main)' }}>
         <div className="container">
           <div style={{
@@ -304,7 +297,6 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Booking Modal */}
       <BookingModal
         room={selectedRoom}
         isOpen={bookingModalOpen}
@@ -316,4 +308,3 @@ const HomePage = () => {
 };
 
 export default HomePage;
-

@@ -4,13 +4,11 @@ import { AuthProvider } from './context/AuthContext';
 import { SocketProvider } from './context/SocketContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 
-// Components
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import NotificationToast from './components/NotificationToast';
 import ProtectedRoute from './components/ProtectedRoute';
 
-// Pages
 import HomePage from './pages/HomePage';
 import RoomsPage from './pages/RoomsPage';
 import RoomDetailPage from './pages/RoomDetailPage';
@@ -33,14 +31,12 @@ function App() {
 
               <main className="main-content">
                 <Routes>
-                  {/* Public routes */}
                   <Route path="/" element={<HomePage />} />
                   <Route path="/rooms" element={<RoomsPage />} />
                   <Route path="/rooms/:id" element={<RoomDetailPage />} />
                   <Route path="/login" element={<LoginPage />} />
                   <Route path="/register" element={<RegisterPage />} />
 
-                  {/* Client protected routes */}
                   <Route
                     path="/my-bookings"
                     element={
@@ -50,7 +46,6 @@ function App() {
                     }
                   />
 
-                  {/* Admin protected routes */}
                   <Route
                     path="/admin/rooms"
                     element={
@@ -76,7 +71,6 @@ function App() {
                     }
                   />
 
-                  {/* Fallback */}
                   <Route path="*" element={<HomePage />} />
                 </Routes>
               </main>
@@ -91,4 +85,3 @@ function App() {
 }
 
 export default App;
-

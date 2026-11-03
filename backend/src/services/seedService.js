@@ -3,7 +3,6 @@ const db = require('../config/db');
 
 const seedDatabase = async () => {
   try {
-    // 1. Create tables if they don't exist
     await db.query(`
       CREATE TABLE IF NOT EXISTS users (
         id SERIAL PRIMARY KEY,
@@ -55,10 +54,8 @@ const seedDatabase = async () => {
       );
     `);
 
-    // 2. Check users
     const usersRes = await db.query('SELECT COUNT(*) FROM users');
     if (parseInt(usersRes.rows[0].count, 10) === 0) {
-      console.log('🌱 Seeding initial users...');
       const adminPass = await bcrypt.hash('Admin123!', 10);
       const userPass = await bcrypt.hash('User123!', 10);
 
@@ -73,10 +70,8 @@ const seedDatabase = async () => {
       );
     }
 
-    // 3. Check rooms
     const roomsRes = await db.query('SELECT COUNT(*) FROM rooms');
     if (parseInt(roomsRes.rows[0].count, 10) === 0) {
-      console.log('🌱 Seeding initial hotel rooms...');
       const sampleRooms = [
         {
           title: 'Стандартный номер с видом на парк',
@@ -158,10 +153,8 @@ const seedDatabase = async () => {
       }
     }
 
-    // 4. Sample reviews if empty
     const reviewsRes = await db.query('SELECT COUNT(*) FROM reviews');
     if (parseInt(reviewsRes.rows[0].count, 10) === 0) {
-      console.log('🌱 Seeding initial sample reviews...');
       const firstRoom = (await db.query('SELECT id FROM rooms LIMIT 1')).rows[0];
       const secondRoom = (await db.query('SELECT id FROM rooms OFFSET 1 LIMIT 1')).rows[0];
       const normalUser = (await db.query("SELECT id FROM users WHERE role = 'user' LIMIT 1")).rows[0];
@@ -175,12 +168,9 @@ const seedDatabase = async () => {
         );
       }
     }
-
-    console.log('✅ Database initialized and seed verified.');
   } catch (err) {
-    console.error('❌ Error during database seeding:', err.message);
+    console.error(err.message);
   }
 };
 
 module.exports = { seedDatabase };
-

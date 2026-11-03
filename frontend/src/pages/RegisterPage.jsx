@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useSocket } from '../context/SocketContext';
-import { Hotel, UserPlus } from 'lucide-react';
+import { UserPlus } from 'lucide-react';
 
 const RegisterPage = () => {
   const [username, setUsername] = useState('');
@@ -160,4 +160,3 @@ const RegisterPage = () => {
 };
 
 export default RegisterPage;
-

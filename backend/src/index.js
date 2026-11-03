@@ -9,23 +9,19 @@ dotenv.config();
 const PORT = process.env.PORT || 5000;
 const server = http.createServer(app);
 
-// Initialize WebSockets
 initSocket(server);
 
-// Start server and initialize database tables/seed
 const start = async () => {
   try {
     await seedDatabase();
 
     server.listen(PORT, '0.0.0.0', () => {
-      console.log(`🚀 Hotel Booking Server running on http://localhost:${PORT}`);
-      console.log(`📡 WebSockets listening for real-time notifications`);
+      console.log(`Server running on port ${PORT}`);
     });
   } catch (err) {
-    console.error('❌ Failed to start server:', err.message);
+    console.error(err.message);
     process.exit(1);
   }
 };
 
 start();
-
