@@ -1,0 +1,295 @@
+{
+  "info": {
+    "_postman_id": "hotel-booking-api-v1",
+    "name": "Hotel Booking Automation API",
+    "description": "Коллекция Postman для тестирования и отладки REST API веб-приложения для автоматизации бронирования гостиничных номеров",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Аутентификация и пользователи",
+      "item": [
+        {
+          "name": "Регистрация нового пользователя",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"Тестовый Гость\",\n  \"email\": \"guest@test.by\",\n  \"password\": \"Guest123!\",\n  \"phone\": \"+375291234567\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "Вход пользователя (Клиент)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@hotel.by\",\n  \"password\": \"User123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Вход администратора",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@hotel.by\",\n  \"password\": \"Admin123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "Получение профиля текущего пользователя",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/auth/me", "host": ["{{baseUrl}}"], "path": ["auth", "me"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Номера (CRUD, поиск, сортировка)",
+      "item": [
+        {
+          "name": "Получить список номеров с поиском и фильтром",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/rooms?search=вид&room_type=standard&minPrice=50&maxPrice=300&capacity=2&sortBy=price_per_night&sortOrder=ASC&page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["rooms"],
+              "query": [
+                { "key": "search", "value": "вид" },
+                { "key": "room_type", "value": "standard" },
+                { "key": "minPrice", "value": "50" },
+                { "key": "maxPrice", "value": "300" },
+                { "key": "capacity", "value": "2" },
+                { "key": "sortBy", "value": "price_per_night" },
+                { "key": "sortOrder", "value": "ASC" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Получить детальную информацию о номере",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/rooms/1", "host": ["{{baseUrl}}"], "path": ["rooms", "1"] }
+          }
+        },
+        {
+          "name": "Создать номер (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Королевский Люкс с панорамой\",\n  \"room_type\": \"suite\",\n  \"description\": \"Эксклюзивный номер с дизайнерским оформлением, сауной и видом на набережную.\",\n  \"price_per_night\": 350.00,\n  \"capacity\": 2,\n  \"image_url\": \"https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80\",\n  \"amenities\": [\"Wi-Fi\", \"Сауна\", \"Мини-бар\", \"Джакузи\"]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/rooms", "host": ["{{baseUrl}}"], "path": ["rooms"] }
+          }
+        },
+        {
+          "name": "Обновить информацию о номере (Admin)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price_per_night\": 320.00,\n  \"status\": \"available\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/rooms/1", "host": ["{{baseUrl}}"], "path": ["rooms", "1"] }
+          }
+        },
+        {
+          "name": "Удалить номер (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/rooms/10", "host": ["{{baseUrl}}"], "path": ["rooms", "10"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Бронирования (CRUD, статусы)",
+      "item": [
+        {
+          "name": "Создать новое бронирование",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"room_id\": 1,\n  \"check_in\": \"2026-12-01\",\n  \"check_out\": \"2026-12-05\",\n  \"guests_count\": 2,\n  \"special_requests\": \"Тихий номер, дополнительное одеяло\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/bookings", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+          }
+        },
+        {
+          "name": "Получить мои бронирования (Клиент)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/bookings/my", "host": ["{{baseUrl}}"], "path": ["bookings", "my"] }
+          }
+        },
+        {
+          "name": "Получить все бронирования (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/bookings?status=all&sortBy=created_at&sortOrder=DESC", "host": ["{{baseUrl}}"], "path": ["bookings"] }
+          }
+        },
+        {
+          "name": "Обновить статус бронирования (Подтвердить/Отменить)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"confirmed\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/bookings/1/status", "host": ["{{baseUrl}}"], "path": ["bookings", "1", "status"] }
+          }
+        },
+        {
+          "name": "Удалить бронирование (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/bookings/1", "host": ["{{baseUrl}}"], "path": ["bookings", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Отзывы",
+      "item": [
+        {
+          "name": "Получить отзывы номера",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/rooms/1/reviews", "host": ["{{baseUrl}}"], "path": ["rooms", "1", "reviews"] }
+          }
+        },
+        {
+          "name": "Добавить отзыв к номеру",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comment\": \"Замечательный отель! Прекрасное обслуживание и отличный вид на город.\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/rooms/1/reviews", "host": ["{{baseUrl}}"], "path": ["rooms", "1", "reviews"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Сторонние интеграции (Внешние сервисы)",
+      "item": [
+        {
+          "name": "Получить текущую погоду отеля (Open-Meteo)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/external/weather", "host": ["{{baseUrl}}"], "path": ["external", "weather"] }
+          }
+        },
+        {
+          "name": "Получить курсы валют (USD, BYN, EUR, RUB)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/external/rates", "host": ["{{baseUrl}}"], "path": ["external", "rates"] }
+          }
+        },
+        {
+          "name": "Имитация проведения онлайн-оплаты через банковский шлюз",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"booking_id\": 1,\n  \"card_number\": \"4242424242424242\",\n  \"card_holder\": \"IVAN IVANOV\",\n  \"exp_date\": \"12/28\",\n  \"cvv\": \"123\",\n  \"amount\": 240.00\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/external/payment-simulate", "host": ["{{baseUrl}}"], "path": ["external", "payment-simulate"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Статистика и аналитика (Admin Dashboard)",
+      "item": [
+        {
+          "name": "Сводная аналитика дашборда",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": { "raw": "{{baseUrl}}/stats/dashboard", "host": ["{{baseUrl}}"], "path": ["stats", "dashboard"] }
+          }
+        }
+      ]
+    }
+  ]
+}
+
