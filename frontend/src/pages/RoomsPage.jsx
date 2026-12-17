@@ -44,6 +44,10 @@ const RoomsPage = () => {
         setRooms(res.data.data.rooms);
         setTotal(res.data.data.total);
         setTotalPages(res.data.data.totalPages);
+        if (searchParams.get('openModal') === '1' && res.data.data.rooms.length > 0) {
+          setSelectedRoom(res.data.data.rooms[0]);
+          setBookingModalOpen(true);
+        }
       }
     } catch (err) {
     } finally {
